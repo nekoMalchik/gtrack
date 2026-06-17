@@ -89,3 +89,20 @@ func (jira Jira) CommitIssues(issues []JiraIssue, durationsByIssues map[string][
 	}
 	return len(rejectedWorklogs) == 0, rejectedWorklogs
 }
+
+func (jira Jira) TrackIssue(issue JiraIssue, durStr string) {
+	duration, err := helpers.JiraStringToDuration(durStr)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	if duration < 60 {
+		duration = 60
+	}
+	ok := jira.SetWorklogEntry(issue.Id, duration, time.Now())
+	if ok {
+		fmt.Printf("Logged %s to %s\n", durStr, issue.Key)
+	} else {
+		fmt.Printf("Failed to log worklog to %s\n", issue.Key)
+	}
+}

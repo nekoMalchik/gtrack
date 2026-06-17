@@ -30,6 +30,8 @@ func main() {
 			cmd = command.TrackingStartCommand(taskId, g)
 		case "stop":
 			cmd = command.TrackingStopCommand()
+		case "track":
+			cmd = command.TrackCommand(os.Args[2:])
 		case "commit":
 			cmd = command.CommitCommand()
 		case "update":

@@ -20,6 +20,7 @@ func (cmd *helpCommand) Execute() {
 	commands["start"] = "start timetracking for selected task"
 	commands["stop"] = "stop timetracking for selected task"
 	commands["commit"] = "send your worklog to Jira"
+	commands["track"] = "log time directly to Jira issue"
 	commands["update"] = "update binary to latest version"
 
 	const padding = 3

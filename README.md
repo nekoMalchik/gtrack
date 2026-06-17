@@ -16,3 +16,13 @@ You can stop current timetrack with `gtrack stop`
 
 ### Commit your worklogs!
 For commiting your worklogs (you like commiting?) use `gtrack commit`
+
+### Log time directly
+Use `gtrack track <duration>` to log time to a selected issue without Toggl  
+Use `gtrack track <ISSUE-KEY> <duration>` to log time to a specific issue directly  
+Duration format: `2h30m`, `45m`, `1h`, `24h`  
+Examples:
+```
+gtrack track 2h30m
+gtrack track PROJECT-123 1h15m
+```

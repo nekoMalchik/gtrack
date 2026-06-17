@@ -3,6 +3,7 @@ package helpers
 import (
 	"fmt"
 	"strings"
+	"time"
 )
 
 func FormatTimeFromUnix(timestamp int) string {
@@ -19,4 +20,12 @@ func GetFormattedDomain(domain string) string {
 	} else {
 		return "https://" + domain
 	}
+}
+
+func JiraStringToDuration(durStr string) (int, error) {
+	d, err := time.ParseDuration(durStr)
+	if err != nil {
+		return 0, fmt.Errorf("invalid duration %q, use format like 2h30m or 45m (d - days - is not supported)", durStr)
+	}
+	return int(d.Seconds()), nil
 }
