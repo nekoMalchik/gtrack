@@ -140,9 +140,9 @@ func (jira Jira) GetCurrentUser() (*string, int) {
 	return &currentUser, statusCode
 }
 
-func (jira Jira) SetWorklogEntry(issueId int, duration int, startTime time.Time) bool {
+func (jira Jira) SetWorklogEntry(issueId int, duration int, startTime time.Time, comment string) bool {
 	jsonObj := gabs.New()
-	jsonObj.SetP("", "comment")
+	jsonObj.SetP(comment, "comment")
 	jsonObj.SetP(startTime.Format("2006-01-02T15:04:05.000+0000"), "started")
 	jsonObj.SetP(duration, "timeSpentSeconds")
 	_, statusCode := jira.apiPostData("issue/"+strconv.Itoa(issueId)+"/worklog", jsonObj.Bytes())

@@ -11,6 +11,7 @@ import (
 type trackCommand struct {
 	issueKey string
 	durStr   string
+	comment  string
 }
 
 func TrackCommand(args []string) *trackCommand {
@@ -19,10 +20,13 @@ func TrackCommand(args []string) *trackCommand {
 		return &trackCommand{durStr: args[0]}
 	case 2:
 		return &trackCommand{issueKey: args[0], durStr: args[1]}
+	case 3:
+		return &trackCommand{issueKey: args[0], durStr: args[1], comment: args[2]}
 	default:
-		fmt.Println("Usage: gtrack track [ISSUE-KEY] <duration>")
+		fmt.Println("Usage: gtrack track [ISSUE-KEY] <duration> [\"comment\"]")
 		fmt.Println("Examples: gtrack track 2h30m")
 		fmt.Println("          gtrack track PROJECT-123 2h30m")
+		fmt.Println("          gtrack track PROJECT-123 2h30m \"code review\"")
 		os.Exit(1)
 		return nil
 	}
@@ -72,5 +76,5 @@ func (cmd *trackCommand) Execute() {
 		_jira = jira.Jira{Config: gconfig.Jira[jiraIndex]}
 	}
 
-	_jira.TrackIssue(issue, cmd.durStr)
+	_jira.TrackIssue(issue, cmd.durStr, cmd.comment)
 }

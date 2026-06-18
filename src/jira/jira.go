@@ -81,7 +81,7 @@ func (jira Jira) CommitIssues(issues []JiraIssue, durationsByIssues map[string][
 			if duration < 60 {
 				duration = 60
 			}
-			issueState = jira.SetWorklogEntry(issue.Id, duration, startTimesByIssues[issue.Key][index])
+			issueState = jira.SetWorklogEntry(issue.Id, duration, startTimesByIssues[issue.Key][index], "")
 			if !issueState {
 				rejectedWorklogs[issue.Key] = append(rejectedWorklogs[issue.Key], duration)
 			}
@@ -90,7 +90,7 @@ func (jira Jira) CommitIssues(issues []JiraIssue, durationsByIssues map[string][
 	return len(rejectedWorklogs) == 0, rejectedWorklogs
 }
 
-func (jira Jira) TrackIssue(issue JiraIssue, durStr string) {
+func (jira Jira) TrackIssue(issue JiraIssue, durStr string, comment string) {
 	duration, err := helpers.JiraStringToDuration(durStr)
 	if err != nil {
 		fmt.Println(err)
@@ -99,7 +99,7 @@ func (jira Jira) TrackIssue(issue JiraIssue, durStr string) {
 	if duration < 60 {
 		duration = 60
 	}
-	ok := jira.SetWorklogEntry(issue.Id, duration, time.Now())
+	ok := jira.SetWorklogEntry(issue.Id, duration, time.Now(), comment)
 	if ok {
 		fmt.Printf("Logged %s to %s\n", durStr, issue.Key)
 	} else {
